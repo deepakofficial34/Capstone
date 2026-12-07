@@ -337,20 +337,12 @@ form.addEventListener('submit',async(event)=>{
 });
 
 function offlineAdvice(signals){
-  const guidance = {
-    'Systolic BP': 'If blood pressure is a concern, keep a dated record of readings and review them with a qualified health professional.',
-    'Diastolic BP': 'If blood pressure is a concern, keep a dated record of readings and review them with a qualified health professional.',
-    Cholesterol: 'Ask a qualified health professional whether a cholesterol review or follow-up testing is appropriate for you.',
-    Glucose: 'Ask a qualified health professional whether a glucose review or follow-up testing is appropriate for you.',
-    Smoking: 'If tobacco use applies to you, a health professional can help you explore supportive ways to quit.',
-    Alcohol: 'If alcohol use is something you want to change, a health professional can discuss supportive options with you.',
-    'Physical activity': 'If it is safe for you, try to build regular movement gradually; ask a health professional what is suitable for your circumstances.',
-    Weight: 'For any weight-related goal, focus on sustainable habits and seek individual guidance from a qualified health professional.',
-    Age: 'Age is context used by this model, not a behavior to change. This estimate does not determine your health status.',
-    Gender: 'Gender is context used by this model, not a behavior to change. This estimate does not determine your health status.',
-    Height: 'Height is context used by this model, not a behavior to change. This estimate does not determine your health status.'
-  };
-  return signals.map((signal, index) => `${index + 1}. ${guidance[signal.feature] || 'For personal heart-health guidance, discuss your concerns with a qualified health professional.'}`).join('\n\n');
+  return [
+    '1. MOVEMENT: If you feel well and activity is safe for you, start with a comfortable walk and build gradually. General adult guidance is to work toward 150–300 minutes of moderate activity each week, plus strength activity on 2 days.',
+    '2. FOOD: For your next meal, include a fruit or vegetable and a fibre-rich food such as beans, lentils, or whole grains. When practical, choose water over a sugary drink and less-processed, lower-sodium foods.',
+    '3. SLEEP: Keep a regular bedtime and wake time, and make your room cool, dark, and quiet. Sleep needs vary by age; adults generally need at least 7 hours.',
+    '4. BEFORE A CLINIC VISIT: Note when your concern began and what changes it; bring your current medicine and supplement list plus any relevant results you already have, such as a blood-pressure log or cholesterol, blood-sugar, or vitamin/mineral reports. Do not order tests based on this site; ask a qualified health professional which, if any, are appropriate. Discuss your concerns and results with them.'
+  ].join('\n\n');
 }
 
 const adviceNote = $('#advice-note');

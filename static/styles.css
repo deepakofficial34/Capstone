@@ -171,6 +171,13 @@ body.disease-predicted .result-panel.positive-result {background-color:#edceca}
 .advice-point-copy h5{margin:0 0 5px;color:#314a43;font:600 13px/1.45 var(--sans)}
 .advice-point-copy p{margin:0;color:#4f5e57;font:14px/1.7 var(--sans)}
 @media(max-width:640px){.advice-result{gap:8px}.advice-point{grid-template-columns:28px minmax(0,1fr);gap:9px;padding:13px 12px}.advice-point-copy p{font-size:13px}}
+.advice-copy p{font-size:13px;line-height:1.7}
+.advice-data-note{font-size:12px;line-height:1.7}
+.advice-sources{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:13px 0 2px;border-top:1px solid #dce1da;color:#718079;font-size:11px;line-height:1.55}
+.advice-sources>span{font:10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#536b62}
+.advice-sources a{color:#49675e;text-decoration:underline;text-decoration-color:#b7c4bd;text-underline-offset:3px}
+.advice-sources a:hover{color:#263f38;text-decoration-color:currentColor}
+@media(max-width:640px){.advice-sources{gap:8px 12px;font-size:10px}.advice-copy p{font-size:12px}.advice-data-note{font-size:11px}}
 
 /* Clinical heart illustration and friendly health-education panel */
 .heart-stage{height:225px;position:relative;display:grid;place-items:center;touch-action:pan-y;perspective:900px;outline:none;overflow:hidden}
