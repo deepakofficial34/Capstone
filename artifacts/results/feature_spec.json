@@ -1,0 +1,89 @@
+{
+  "features": [
+    "age",
+    "gender",
+    "height",
+    "weight",
+    "ap_hi",
+    "ap_lo",
+    "cholesterol",
+    "gluc",
+    "smoke",
+    "alco",
+    "active"
+  ],
+  "display_names": {
+    "age": "Age",
+    "gender": "Gender",
+    "height": "Height",
+    "weight": "Weight",
+    "ap_hi": "Systolic BP",
+    "ap_lo": "Diastolic BP",
+    "cholesterol": "Cholesterol",
+    "gluc": "Glucose",
+    "smoke": "Smoking",
+    "alco": "Alcohol",
+    "active": "Physical activity"
+  },
+  "units": {
+    "age": "years",
+    "gender": "coded category",
+    "height": "cm",
+    "weight": "kg",
+    "ap_hi": "mmHg",
+    "ap_lo": "mmHg",
+    "cholesterol": "1 normal; 2 above; 3 well above",
+    "gluc": "1 normal; 2 above; 3 well above",
+    "smoke": "0 no; 1 yes",
+    "alco": "0 no; 1 yes",
+    "active": "0 no; 1 yes"
+  },
+  "input_ranges": {
+    "age": [
+      18,
+      100
+    ],
+    "gender": [
+      1,
+      2
+    ],
+    "height": [
+      120,
+      220
+    ],
+    "weight": [
+      30,
+      250
+    ],
+    "ap_hi": [
+      70,
+      250
+    ],
+    "ap_lo": [
+      40,
+      180
+    ],
+    "cholesterol": [
+      1,
+      3
+    ],
+    "gluc": [
+      1,
+      3
+    ],
+    "smoke": [
+      0,
+      1
+    ],
+    "alco": [
+      0,
+      1
+    ],
+    "active": [
+      0,
+      1
+    ]
+  },
+  "selected_model": "XGBoost",
+  "model_file": "best_model.joblib"
+}

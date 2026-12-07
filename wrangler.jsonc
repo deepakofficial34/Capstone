@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "heart-disease-prediction-gdeepak",
+  "pages_build_output_dir": "./static",
+  "compatibility_date": "2026-12-03",
+  "secrets": {
+    "required": ["GEMINI_API_KEY"]
+  }
+}

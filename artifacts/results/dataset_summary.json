@@ -1,0 +1,39 @@
+{
+  "rows": 68614,
+  "columns": 12,
+  "disease_count": 33944,
+  "no_disease_count": 34670,
+  "age_years_mean": 53.291745707873034,
+  "age_years_median": 53.94,
+  "bmi_mean": 27.457436842284174,
+  "features": [
+    "age",
+    "gender",
+    "height",
+    "weight",
+    "ap_hi",
+    "ap_lo",
+    "cholesterol",
+    "gluc",
+    "smoke",
+    "alco",
+    "active"
+  ],
+  "display_names": [
+    "Age",
+    "Gender",
+    "Height",
+    "Weight",
+    "Systolic BP",
+    "Diastolic BP",
+    "Cholesterol",
+    "Glucose",
+    "Smoking",
+    "Alcohol",
+    "Physical activity"
+  ],
+  "target_distribution": {
+    "0": 34670,
+    "1": 33944
+  }
+}

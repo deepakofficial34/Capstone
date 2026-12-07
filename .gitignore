@@ -1,0 +1,8 @@
+.venv/
+.mplconfig/
+__pycache__/
+*.py[cod]
+.DS_Store
+GDeepak_MSA25007_Heart_Disease_Capstone.zip
+.dev.vars*
+.env*

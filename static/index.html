@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0"><meta name="description" content="An academic heart disease prediction project. Enter 11 health and lifestyle details to explore a machine learning estimate, compare five models, and see which details influenced the result.">
+  <meta property="og:type" content="website"><meta property="og:title" content="Heart Disease Prediction | G.Deepak"><meta property="og:description" content="Explore how five traditional machine learning models estimate heart disease from patient details in a public study dataset. See the probability and the factors that influenced it. Not a medical diagnosis.">
+  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Cardiovascular Disease Prediction | G.Deepak"><meta name="twitter:description" content="An academic ML demonstration with probability estimates, model comparisons, and SHAP explanations. Not a diagnostic system.">
+  <title>Cardiovascular Disease Prediction | G.Deepak</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand-group"><a class="wordmark" href="#top" aria-label="Capstone home"><span class="mark">D</span><span>CAPSTONE <small>IIIT LUCKNOW</small></span></a>
+    <div class="sticky-student" aria-label="Presented by G.Deepak, roll number MSA25007"><strong>G.Deepak</strong><span>MSA25007</span></div></div>
+    <nav aria-label="Main navigation"><a href="#predict">Prediction</a><a href="#performance">Model study</a><a href="#insights">Dataset</a><a href="#about">About</a></nav>
+    <a class="top-action" href="#predict">Explore model <span>↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy"><div class="eyebrow"><i></i> HEART DISEASE PREDICTION USING MACHINE LEARNING</div>
+        <h1>Cardiovascular<br><em>disease prediction</em><br>from patient data.</h1>
+        <p class="hero-lede">This academic project compares five machine learning models. Enter 11 health and lifestyle details to estimate whether a profile is like records of people marked as having heart disease in the public study data. See the estimated chance and which details influenced it. This is not a medical diagnosis.</p>
+        <div class="student-block"><div><span class="student-label">PRESENTED BY</span><div class="student-name">G.Deepak</div></div><div class="student-meta"><span class="roll-number">MSA25007</span><span>MSc Artificial Intelligence &amp; Machine Learning</span><span>Indian Institute of Information Technology, Lucknow</span></div></div>
+        <a class="button button-dark" href="#predict">Open prediction workspace <span>↓</span></a>
+      </div>
+      <div class="hero-aside"><div class="orbit-card"><div class="orbit-top"><span class="eyebrow">THE STUDY</span><span class="live-tag"><i></i> LOCAL MODEL</span></div>
+        <div class="heart-stage" id="heart-stage" role="group" aria-label="Interactive sculptural 3D heart illustration. Drag to rotate, or use the rotation buttons." tabindex="0">
+          <div class="heart-tilt" id="heart-tilt"><img class="heart-art" src="assets/heart-3d.png" alt="Sculptural 3D medical illustration of a human heart in a calm, muted palette."></div>
+          <div class="heart-controls" aria-label="Rotate heart illustration">
+            <button type="button" data-heart-rotate="-1" aria-label="Rotate heart left">‹</button>
+            <span>DRAG TO ROTATE</span>
+            <button type="button" data-heart-rotate="1" aria-label="Rotate heart right">›</button>
+          </div>
+        </div>
+        <div class="orbit-caption"><strong>One dataset.<br>Five perspectives.</strong><span>70,000 source records<br>11 clinical and lifestyle features</span></div>
+        <div class="card-foot"><span>01 / 03</span><span>ANALYSE · COMPARE · EXPLAIN</span></div></div>
+        <div class="hero-note"><span class="note-icon">↳</span><span>Every prediction is paired with an additive, instance-level explanation.</span></div>
+      </div>
+      <div class="hero-index">01 <span>—</span> 03</div>
+    </section>
+
+    <section id="predict" class="section shell">
+      <div class="section-heading"><div><div class="eyebrow">01 · PREDICTION WORKSPACE</div><h2>Explore a profile.</h2></div><p>Enter the examination profile to see the selected model's estimate and how each feature contributed to it.</p></div>
+      <div class="workspace-grid"><form id="predict-form" class="panel input-panel" novalidate>
+        <div class="panel-title"><div><span class="section-index">INPUT PROFILE</span><h3>Patient parameters</h3></div><span class="input-count">11 FIELDS</span></div>
+        <div class="input-grid">
+          <label class="field"><span>Age</span><div class="input-wrap"><input name="age" type="number" min="18" max="100" value="54" step="1" required><b>years</b></div></label>
+          <label class="field"><span>Gender</span><select name="gender"><option value="1">Female</option><option value="2" selected>Male</option></select></label>
+          <label class="field"><span>Height</span><div class="input-wrap"><input name="height" type="number" min="120" max="220" value="168" required><b>cm</b></div></label>
+          <label class="field"><span>Weight</span><div class="input-wrap"><input name="weight" type="number" min="30" max="250" value="75" step="0.1" required><b>kg</b></div></label>
+          <label class="field"><span>Systolic pressure</span><div class="input-wrap"><input name="ap_hi" type="number" min="70" max="250" value="130" required><b>mmHg</b></div></label>
+          <label class="field"><span>Diastolic pressure</span><div class="input-wrap"><input name="ap_lo" type="number" min="40" max="180" value="80" required><b>mmHg</b></div></label>
+          <label class="field"><span>Cholesterol</span><select name="cholesterol"><option value="1">Normal</option><option value="2">Above normal</option><option value="3">Well above normal</option></select></label>
+          <label class="field"><span>Glucose</span><select name="gluc"><option value="1">Normal</option><option value="2">Above normal</option><option value="3">Well above normal</option></select></label>
+          <label class="field"><span>Smoking</span><select name="smoke"><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label class="field"><span>Alcohol consumption</span><select name="alco"><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label class="field"><span>Physical activity</span><select name="active"><option value="1">Active</option><option value="0">Not active</option></select></label>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button class="button button-dark predict-button" type="submit"><span>Estimate probability</span><span class="button-arrow">↗</span></button>
+        <p class="privacy-note"><span>⌁</span> Your estimate is calculated in this browser. Your profile is not saved or sent to the guidance service.</p>
+      </form>
+      <section class="panel result-panel" aria-live="polite">
+        <div class="panel-title"><div><span class="section-index">MODEL OUTPUT</span><h3>Prediction &amp; explanation</h3></div><span id="model-chip" class="model-chip">AWAITING PROFILE</span></div>
+        <div id="empty-result" class="empty-state"><div class="empty-symbol">+</div><strong>Your model estimate will appear here.</strong><span>Enter the patient details and select “Estimate probability” to see the heart disease prediction and which details influenced it.</span></div>
+        <div id="result-content" hidden>
+          <div class="probability-row"><div><span id="result-label" class="result-label">MODEL ESTIMATE</span><h4 id="result-title">—</h4><p id="result-subtitle">Estimated chance of a similar profile appearing among records marked as having heart disease.</p></div><div id="probability-gauge" class="gauge" role="img" aria-label="Estimated chance of a similar profile appearing among records marked as having heart disease"><svg class="gauge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="44"></circle><circle id="gauge-progress" class="gauge-progress" cx="50" cy="50" r="44"></circle></svg><div><strong id="probability-value">—</strong><span>PROBABILITY</span></div></div></div>
+          <div class="prob-track"><span id="probability-fill"></span></div><div class="prob-scale"><span>0% · lower estimate</span><span>higher estimate · 100%</span></div>
+          <div class="explanation-head"><div><span class="section-index">DETAILS BEHIND THIS ESTIMATE</span><h4>What influenced it?</h4></div><span class="unit-tag">CHANGE IN ESTIMATE</span></div>
+          <div id="top-factor" class="top-factor"></div><div id="directional-factors" class="factor-direction"></div><div id="shap-chart" class="shap-chart"></div>
+          <div class="direction-key"><span><i class="key-up"></i>Raises the estimate</span><span><i class="key-down"></i>Lowers the estimate</span></div>
+          <p class="explain-caption">The bars show how each detail shifted the model's estimate up or down. They explain the model's calculation, not medical causes.</p>
+          <section class="advice-card" aria-labelledby="advice-title">
+            <div class="advice-copy"><span class="section-index">OPTIONAL · HEALTH EDUCATION</span><h4 id="advice-title">Heart health guidance</h4>
+              <p>Explore general information related to the factors shown above, with an optional note about a symptom or concern. This cannot assess your health or diagnose heart disease.</p>
+            </div>
+            <label class="advice-notes" for="advice-note"><span>Anything else you would like to mention? <small>Optional</small></span>
+              <textarea id="advice-note" name="advice-note" maxlength="500" rows="3" placeholder="Add a symptom, concern, or question for general educational context…" autocomplete="off"></textarea>
+              <span class="advice-note-meta"><span>Up to 500 characters. Do not include your name or contact details.</span><span id="advice-note-count">0 / 500</span></span>
+            </label>
+            <p class="advice-data-note">When you request guidance, this note and the three strongest model factors are sent to Google Gemini. The project does not save your note. Google may process prompts under its free API terms.</p>
+            <button id="advice-button" class="button button-light advice-button" type="button"><span>Get heart health guidance</span><span class="button-arrow">↗</span></button>
+            <p id="advice-status" class="advice-status" role="status" aria-live="polite" hidden></p>
+            <div id="advice-result" class="advice-result" hidden></div>
+            <details class="advice-privacy"><summary>Privacy and how this guidance is prepared</summary><p>When requested, the three strongest model factor names and whether each raised or lowered the estimate, plus anything typed in the optional note, are sent to Google Gemini through this project's API function. The patient's entered measurements, name, and exact model estimate are not sent. The project does not store the note or log request contents. Google may process prompts and responses under its free API terms. Leave the note blank if you do not want to share extra context.</p></details>
+            <p class="advice-disclaimer">This is general education, not diagnosis or personal medical advice. If symptoms are severe or sudden, seek urgent medical care instead of waiting for generated guidance.</p>
+          </section>
+        </div>
+      </section></div>
+    </section>
+
+    <section id="performance" class="section section-tint"><div class="shell">
+      <div class="section-heading"><div><div class="eyebrow">02 · EXPERIMENTAL RESULTS</div><h2>Five models.<br><em>One fair comparison.</em></h2></div><p>Model selection uses validation ROC-AUC. The independent test set is kept apart until final evaluation.</p></div>
+      <div class="selected-model-banner"><span class="selected-mark">✓</span><div><span class="section-index">SELECTED ON VALIDATION ROC-AUC</span><strong id="selected-model-name">Loading model results…</strong></div><span id="selected-model-auc" class="selected-auc">—</span></div>
+      <div class="metrics-table-wrap"><table class="metrics-table"><thead><tr><th>Algorithm</th><th>Validation ROC-AUC</th><th>Test accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Test ROC-AUC</th></tr></thead><tbody id="metrics-body"><tr><td colspan="7">Loading actual experiment metrics…</td></tr></tbody></table></div>
+      <div class="figure-grid"><article class="figure-card figure-wide"><div class="figure-title"><span class="section-index">01 / MODEL COMPARISON</span><span>Independent test set</span></div><img class="chart-reveal chart-reveal-horizontal" src="assets/model_comparison.png" alt="Actual test accuracy and F1-score comparison across all five models"></article>
+        <article class="figure-card figure-wide roc-card"><div class="figure-title"><span class="section-index">02 / ROC CURVES</span><span>Independent test set · all five models</span></div><img src="assets/roc_curves.png" alt="ROC curves for the five models; each curve plots true positive rate against false positive rate and the legend reports test ROC-AUC"><p class="chart-reading-note"><strong>How to read this:</strong> curves closer to the upper-left indicate better separation. The diagonal is chance-level performance. ROC-AUC summarizes each curve across thresholds; it is not accuracy.</p></article>
+        <article class="figure-card figure-wide cm-panel"><div class="figure-title"><span class="section-index">03 / CONFUSION MATRICES</span><span>Independent test set · actual vs model prediction</span></div><p class="chart-reading-note">Each number counts test records. Rows show the recorded outcome; columns show what the model predicted. Green cells are correct predictions; clay cells are errors.</p><div id="confusion-matrices" class="confusion-grid" aria-live="polite"></div></article>
+      </div>
+      <p class="figure-note">All values and plots are generated directly from this project's held-out data. No performance values are prefilled or fabricated.</p>
+    </div></section>
+
+    <section id="insights" class="section shell">
+      <div class="section-heading"><div><div class="eyebrow">03 · DATASET &amp; EXPLAINABILITY</div><h2>From records<br><em>to useful signals.</em></h2></div><p>Explore the cleaned dataset, its distributions and the selected model's global SHAP importance.</p></div>
+      <p class="eda-intro">A fuller descriptive review of the cleaned records: data quality, numeric distributions, category frequencies, and how the recorded outcome varies across groups. These summaries describe this dataset only.</p>
+      <div id="eda-quality" class="stat-grid eda-quality"><span class="loading-line">Loading dataset quality summary…</span></div>
+      <article class="figure-card eda-panel"><div class="figure-title"><span class="section-index">OUTCOME BALANCE</span><span>Cleaned records</span></div><div id="eda-target" class="eda-target"></div></article>
+      <article class="figure-card eda-panel"><div class="figure-title"><span class="section-index">NUMERIC SUMMARY</span><span>Mean, spread &amp; quartiles</span></div><p class="eda-panel-note">Age, height, weight, derived BMI, and blood pressure. BMI is descriptive only, not a model input; its upper tail includes extreme values within the retained height and weight ranges.</p><div id="eda-numeric-summary" class="eda-table-wrap"></div></article>
+      <article class="figure-card eda-panel"><div class="figure-title"><span class="section-index">NUMERIC DISTRIBUTIONS</span><span>Hover, focus, or tap a bar for values</span></div><div id="eda-histograms" class="eda-histograms"></div></article>
+      <article class="figure-card eda-panel"><div class="figure-title"><span class="section-index">RECORDED OUTCOME BY NUMERIC FEATURE</span><span>Group averages</span></div><p class="eda-panel-note">Mean values in records with and without heart disease recorded. Differences are descriptive and do not show cause or individual risk.</p><div id="eda-outcome-comparison" class="eda-table-wrap"></div><div id="eda-age-groups" class="eda-age-groups"></div></article>
+      <article class="figure-card eda-panel"><div class="figure-title"><span class="section-index">CATEGORY FREQUENCIES &amp; RECORDED OUTCOME SHARE</span><span>All coded and binary inputs</span></div><p class="eda-panel-note">Bar length is the category's share of all records, on a 0–100% scale. The green figure shows the share of that category with heart disease recorded.</p><div id="eda-categories" class="eda-categories"></div></article>
+      <div class="insights-grid"><article class="figure-card figure-full"><div class="figure-title"><span class="section-index">FEATURE CORRELATION</span><span>Pearson correlation</span></div><img src="assets/correlation_heatmap.png" alt="Correlation heatmap for model features"><p class="eda-panel-note">Categorical values use numeric dataset codes, so their Pearson correlations are descriptive code associations only, not evidence of a medical relationship or cause.</p></article>
+      </div>
+      <article class="global-card"><div class="global-copy"><span class="section-index">GLOBAL SHAP IMPORTANCE</span><h3>What matters most<br>across profiles?</h3><p>Mean absolute exact interventional SHAP values across a representative sample of the training partition. Larger values indicate greater average movement in model probability.</p></div><div id="global-shap" class="global-chart"><span class="loading-line">Loading measured feature importance…</span></div></article>
+    </section>
+
+    <section id="about" class="section about-section"><div class="shell about-grid"><div><div class="eyebrow">04 · ABOUT THE PROJECT</div><h2>A transparent<br>machine learning study.</h2><p class="about-lede">This project explores how well machine learning can estimate whether a patient record is marked as having heart disease in a public dataset, using 11 health and lifestyle details.</p></div><div class="about-details">
+      <article><span class="section-index">01 / DATA COLLECTION</span><p>The project uses the public <a href="https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset" target="_blank" rel="noreferrer">Cardiovascular Disease Dataset by Svetlana Ulianova</a>, downloaded from Kaggle. The original file contains 70,000 examination records, 11 input features, an outcome field, and a record ID. The original CSV is preserved in the project.</p></article>
+      <article><span class="section-index">02 / DATA CLEANING</span><p>The file had no missing values or exact duplicate rows. Documented validity checks removed 1,386 records with implausible measurements or invalid category codes, leaving 68,614 records. Age was converted from days to years. Record ID is retained for traceability and excluded from model input.</p></article>
+      <article><span class="section-index">03 / EXPLORATORY DATA ANALYSIS</span><p>EDA includes source-data quality counts, descriptive statistics for numeric measures, distributions for age, height, weight, BMI, and blood pressure, frequency summaries for all coded and binary features, group summaries by recorded outcome, age-band comparisons, and a Pearson feature-correlation heatmap. BMI is descriptive only. All 11 original model inputs were retained; PCA was not applied.</p></article>
+      <article><span class="section-index">04 / TRAIN, VALIDATION &amp; TEST SPLIT</span><p>The cleaned records were split with stratification and random seed 42: 70% training, 15% validation, and 15% independent testing. The test partition was held back until final evaluation.</p></article>
+      <article><span class="section-index">05 / PREPROCESSING</span><p>Median imputation is included inside each model pipeline; its parameters are learned from training data only. Standard scaling is used for Logistic Regression and K-Nearest Neighbours. One-hot encoding was not used: binary fields and the dataset's coded gender, cholesterol, and glucose values remain numeric inputs.</p></article>
+      <article><span class="section-index">06 / MODEL TRAINING</span><p>Five traditional classifiers were trained: Logistic Regression, K-Nearest Neighbours, Decision Tree, Random Forest, and XGBoost. Neural-network epochs do not apply. Random Forest uses 180 trees and XGBoost uses 180 boosting rounds. Fixed, modest settings were used without an extensive hyperparameter search.</p></article>
+      <article><span class="section-index">07 / MODEL SELECTION &amp; TESTING</span><p>Validation ROC-AUC selected XGBoost (0.8042). The independent test set was then used for final comparison; XGBoost test accuracy was 0.7312 and test ROC-AUC was 0.7978. The full comparison, including precision, recall, F1-score, confusion matrices, and ROC curves, appears in Model study.</p></article>
+      <article><span class="section-index">08 / EXPLAINABILITY</span><p>Exact interventional SHAP values explain each prediction and summarize global feature importance. These show how the model uses the inputs; they do not establish medical causes.</p></article>
+      <article><span class="section-index">09 / INTERACTIVE WEBSITE</span><p>The saved model powers the prediction page. Visitors can enter 11 health and lifestyle details and see the model's estimated chance alongside the factors that influenced it. The site is built with Python, pandas, scikit-learn, XGBoost, NumPy, Matplotlib, HTML, CSS, and JavaScript.</p></article>
+      <article><span class="section-index">10 / OPTIONAL GEMINI HEALTH GUIDANCE</span><p>After a prediction, visitors may request general heart-health education from Google Gemini and optionally add a short note with a symptom, concern, or question. The note and three strongest model factor names with their direction are sent to Gemini. Patient measurements, name, and exact probability stay in the browser; the project does not store or log note contents. The generated text is educational, not a diagnosis or personal medical advice. If Gemini is unavailable or its free request limit is reached, the page identifies its general fallback suggestions. This feature uses a Cloudflare Pages Function and the Gemini API.</p></article>
+      <article><span class="section-index">SCOPE &amp; DISCLAIMER</span><p>This is an academic ML prototype, not a clinically validated diagnostic system. Predictions describe patterns learned from this public dataset and must not be used as medical advice.</p></article>
+    </div></div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><span>G.Deepak <b>·</b> MSA25007</span><span>MSC AI &amp; ML · IIIT LUCKNOW</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <script src="embedded_data.js"></script><script src="eda_data.js"></script><script src="histograms.js"></script><script src="app.js" defer></script>
+</body></html>
